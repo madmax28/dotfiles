@@ -1,4 +1,4 @@
-require 'lspconfig'.pylsp.setup {
+vim.lsp.config('pylsp', {
     capabilities = require('cmp_nvim_lsp').default_capabilities(),
     settings = {
         pylsp = {
@@ -10,4 +10,4 @@ require 'lspconfig'.pylsp.setup {
             },
         },
     },
-}
+})

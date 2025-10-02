@@ -1,5 +1,5 @@
 -- from :h lspconfig-all
-require 'lspconfig'.lua_ls.setup {
+vim.lsp.config('lua_ls', {
     capabilities = require('cmp_nvim_lsp').default_capabilities(),
     on_init = function(client)
         if client.workspace_folders then
@@ -32,4 +32,4 @@ require 'lspconfig'.lua_ls.setup {
     settings = {
         Lua = {}
     }
-}
+})
