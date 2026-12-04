@@ -22,7 +22,7 @@ fi
 
 echo "Waiting for process matching '$pattern'"
 while true; do
-    pid="$(pgrep -u mfricke "$pattern")"
+    pid="$(pgrep -u "$(id -u)" "$pattern")"
 
     if [ "$pid" != "" ]; then
         $gdb -p $pid
