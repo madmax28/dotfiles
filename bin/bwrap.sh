@@ -38,11 +38,28 @@ args=(
   --chdir "${PWD}"
 )
 
-if [[ $# -eq 0 ]]; then
-  cmd=(bwrap "${args[@]}" -- /bin/bash)
-else
-  cmd=(bwrap "${args[@]}" -- "$@")
+# Additional bwrap arguments before a "--" separator:
+#   bwrap.sh [command...]
+#   bwrap.sh <bwrap args...> -- [command...]
+extra_args=()
+if [[ ${1-} == -* ]]; then
+  while [[ $# -gt 0 && $1 != "--" ]]; do
+    extra_args+=("$1")
+    shift
+  done
+
+  if [[ $# -eq 0 ]]; then
+    echo "${0##*/}: missing '--' after bwrap arguments" >&2
+    exit 2
+  fi
+  shift # drop the "--"
 fi
 
+if [[ $# -eq 0 ]]; then
+  set -- /bin/bash
+fi
+
+cmd=(bwrap "${args[@]}" "${extra_args[@]}" -- "$@")
+
 printf -v bwrap_cmd '%q ' "${cmd[@]}"
-exec script -qfc "${bwrap_cmd}" /dev/null
+exec script -qefc "${bwrap_cmd}" /dev/null
